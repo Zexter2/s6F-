@@ -9,9 +9,10 @@
     .title {
         font-size: 2.6rem;
         font-weight: 700;
-        color: #222;
+        color: #FFD700; /* Gold for visibility */
         text-align: center;
         margin-bottom: 1.05rem;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
     }
 
     .result-box {
@@ -198,5 +199,13 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         document.getElementById('checkBtn').addEventListener('click', checkWallet);
+
+        // Allow Enter key to also trigger checkWallet
+        document.getElementById('walletInput').addEventListener('keyup', (event) => {
+            if (event.key === "Enter") {
+                checkWallet();
+            }
+        });
     });
 </script>
+
